@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-
+#include <stdbool.h>
 #include "timeseries.h"
 
 // Constants
@@ -61,8 +61,21 @@ void run_show(void) {
  * @param subcommand  The provided subcommand
  */
 void report_unrecognized_subcommand(const char* subcommand) {
-  fprintf(stderr, "error: unrecognized subcommand '%s'", subcommand);
+  fprintf(stderr, "error: unrecognized subcommand '%s'" , subcommand);
   exit(1);
+}
+
+
+
+
+bool validate_subcommands(int argc, const char* subcommand){
+
+  if ( argc > 2){
+    fprintf( stderr, "error: too many arguments to 'SUBCOMMAND' subcommand '%s'", subcommand);
+    return false;
+  }
+
+  return true;
 }
 
 // Main
@@ -78,15 +91,25 @@ void report_unrecognized_subcommand(const char* subcommand) {
 int main(int argc, char *argv[]) {
   if (argc >= 2) {
     const char* subcommand = argv[1];
-    if (strcmp(subcommand, "describe") == 0)
+    if (strcmp(subcommand, "describe") == 0){
+      if (validate_subcommands(argc, subcommand) == false){
+        return 1;
+      }
       run_describe();
-    else if (strcmp(subcommand, "help") == 0)
-      printf(HELP);
-    else if (strcmp(subcommand, "show") == 0)
-      run_show();
-    else
-      report_unrecognized_subcommand(subcommand);
+    } else if (strcmp(subcommand, "help") == 0){
+        if (validate_subcommands(argc, subcommand) == false){
+          return 1;
+        }
+        printf(HELP);
+    } else if (strcmp(subcommand, "show") == 0){
+        if (validate_subcommands(argc, subcommand) == false){
+          return 1;
+        }
+        run_show();
+    } else
+        report_unrecognized_subcommand(subcommand);
     return 0;
+    
   }
   fprintf(stderr, "error: subcommand is mandatory\n");
   return 1;
