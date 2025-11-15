@@ -13,6 +13,7 @@ Displays information about a timeseries.\n\
 SUBCOMMAND is mandatory and must take one of the following values:\n\
   describe: describes the timeseries\n\
   help: shows this message\n\
+  interpolate: interpolates values at an interbal of 1 second \n\
   show: list the observations of the timeseries\n\
 \n\
 A timeseries is a text stream that must satisfy the following syntax:\n\
@@ -81,6 +82,8 @@ int main(int argc, char *argv[]) {
     if (strcmp(subcommand, "describe") == 0)
       run_describe();
     else if (strcmp(subcommand, "help") == 0)
+      printf(HELP);
+    else if (strcmp(subcommand, "interpolate") == 0)
       printf(HELP);
     else if (strcmp(subcommand, "show") == 0)
       run_show();
