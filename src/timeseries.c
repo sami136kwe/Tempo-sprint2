@@ -13,9 +13,37 @@
 
 // The maximum length of a read line
 #define LINE_MAX_LENGTH 100
+const int INITIAL_CAPACITY = 10;
 
 // Help functions
 // --------------
+
+
+
+//je dois cree une fonction qui allour de la memoire dynmiquement pour les autre fonction avec une intilaization de la longueur dune valeur 
+void verify_timeseries_memory_structure_full ( struct Timeseries* timeseries){
+
+  if (timeseries ->size >= timeseries ->capacity){
+
+    int new_capacity = timeseries -> capacity * 2;
+    int* temp_offsets = realloc(timeseries->offsets, new_capacity * sizeof(int));
+    int* temp_values = realloc(timeseries->values, new_capacity * sizeof(int));
+
+    
+    // dans le cas d'un manque espace lorsquon fait realloc le poiteur orginal est mis a null so je verifie 
+    //si le pointeur tmeporaire est different de null pour eviter de dereferencer un pointeur dans le tas
+    if ( temp_offsets == NULL || temp_values == NULL){
+      free(temp_offsets);
+      free(temp_values);        
+      fprintf(stderr, "error: out of memory (timeseries)\n");
+      exit(3);
+    }
+    timeseries->capacity = new_capacity;
+    timeseries ->offsets = temp_offsets;
+    timeseries ->values = temp_values;
+  
+  }
+}
 
 /**
  * Set the start datetime of the timeseries from stdin
@@ -73,6 +101,7 @@ void timeseries_add_observation(struct Timeseries* timeseries,
   int idx = timeseries_offset_index(timeseries, offset);
   size_t i;
   if (idx == -1) {
+    verify_timeseries_memory_structure_full(timeseries);
     i = timeseries->size;
     while (i > 0 && offset < timeseries->offsets[i - 1]) {
       timeseries->offsets[i] = timeseries->offsets[i - 1];
@@ -188,3 +217,4 @@ void timeseries_print_observations(const struct Timeseries* timeseries) {
     datetime_delete(&datetime);
   }
 }
+
