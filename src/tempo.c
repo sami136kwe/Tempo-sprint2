@@ -91,20 +91,13 @@ bool validate_subcommands(int argc, const char* subcommand){
 int main(int argc, char *argv[]) {
   if (argc >= 2) {
     const char* subcommand = argv[1];
-    if (strcmp(subcommand, "describe") == 0){
-      if (validate_subcommands(argc, subcommand) == false){
+    if (validate_subcommands(argc, subcommand) == false){
         return 1;
-      }
+    }else if (strcmp(subcommand, "describe") == 0){
       run_describe();
-    } else if (strcmp(subcommand, "help") == 0){
-        if (validate_subcommands(argc, subcommand) == false){
-          return 1;
-        }
+    } else if (strcmp(subcommand, "help") == 0){ 
         printf(HELP);
     } else if (strcmp(subcommand, "show") == 0){
-        if (validate_subcommands(argc, subcommand) == false){
-          return 1;
-        }
         run_show();
     } else
         report_unrecognized_subcommand(subcommand);
