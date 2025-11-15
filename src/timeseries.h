@@ -11,7 +11,6 @@
 
 // Types
 // -----
-
 // A timeseries
 struct Timeseries {
   // The start datetime of the timeseries
@@ -20,10 +19,12 @@ struct Timeseries {
   struct Datetime last_datetime;
   // The size of the timeseries
   unsigned int size;
+  // The capacity of the timeseries
+  unsigned int capacity;
   // The offsets of the observations
-  int offsets[MAX_SIZE];
+  int* offsets;
   // The observed values
-  int values[MAX_SIZE];
+  int* values;
 };
 
 // Functions
