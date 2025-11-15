@@ -159,6 +159,18 @@ void timeseries_set_last_datetime(struct Timeseries* timeseries) {
 
 void timeseries_initialize_from_stdin(struct Timeseries* timeseries) {
   timeseries->size = 0;
+  timeseries->capacity = INITIAL_CAPACITY;
+
+//poser la question 
+  timeseries->offsets = malloc(timeseries->capacity * sizeof(int));
+  timeseries->values = malloc (timeseries->capacity * sizeof(int));
+  if ( timeseries->offsets == NULL || timeseries->values == NULL){
+    free(timeseries->offsets);
+    free(timeseries->values);
+    fprintf(stderr, " error: out of memory (timeseries)\n");
+    exit(3);
+  }
+
   timeseries_set_start_datetime_from_stdin(timeseries);
   timeseries_set_observations_from_stdin(timeseries);
   timeseries_set_last_datetime(timeseries);
@@ -167,6 +179,12 @@ void timeseries_initialize_from_stdin(struct Timeseries* timeseries) {
 void timeseries_delete(struct Timeseries* timeseries) {
   datetime_delete(&timeseries->start_datetime);
   datetime_delete(&timeseries->last_datetime);
+
+  //free
+  free( timeseries->offsets);
+  free(timeseries->values);
+  timeseries ->offsets = timeseries->values = NULL;
+  timeseries ->size = timeseries->capacity = 0;
 }
 
 int timeseries_min_value(const struct Timeseries* timeseries) {
@@ -217,4 +235,3 @@ void timeseries_print_observations(const struct Timeseries* timeseries) {
     datetime_delete(&datetime);
   }
 }
-
