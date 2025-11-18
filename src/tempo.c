@@ -56,6 +56,12 @@ void run_show(void) {
   timeseries_delete(&timeseries);
 }
 
+void run_interpolate(void) {
+    struct Timeseries timeseries;
+    timeseries_initialize_from_stdin(&timeseries);
+    initialize_function_interpolate(&timeseries);
+    timeseries_delete(&timeseries);
+}
 /**
  * Reports that an unrecognized subcommand has been provided
  *
@@ -84,7 +90,7 @@ int main(int argc, char *argv[]) {
     else if (strcmp(subcommand, "help") == 0)
       printf(HELP);
     else if (strcmp(subcommand, "interpolate") == 0)
-      printf(HELP);
+      run_interpolate();
     else if (strcmp(subcommand, "show") == 0)
       run_show();
     else

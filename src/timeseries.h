@@ -95,4 +95,14 @@ void timeseries_print_stats(const struct Timeseries* timeseries);
  */
 void timeseries_print_observations(const struct Timeseries* timeseries);
 
+
+/**
+ * Interpolates and prints a timeseries with 1-second intervals
+ *
+ * @param timeseries  The timeseries to interpolate
+ */
+void initialize_function_interpolate(const struct Timeseries* timeseries);
 #endif
+
+
+
