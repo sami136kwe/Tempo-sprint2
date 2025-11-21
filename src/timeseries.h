@@ -97,11 +97,22 @@ void timeseries_print_observations(const struct Timeseries* timeseries);
 
 
 /**
- * Interpolates and prints a timeseries with 1-second intervals
+ * Interpolates and prints a timeseries with specified step intervals
  *
- * @param timeseries  The timeseries to interpolate
+ * @param timeseries    The timeseries to interpolate
+ * @param step_seconds  The step size in seconds
  */
-void initialize_function_interpolate(const struct Timeseries* timeseries);
+void interpolate_subcommand(const struct Timeseries* timeseries, int step_seconds);
+
+/**
+ * Converts a time step string to seconds
+ *
+ * @param step_str  The step string (format: "5s", "10m", "2h")
+ * @return          The number of seconds, or -1 if invalid format
+ */
+int interpolate_step_option(const char* step_str);
+
+
 #endif
 
 

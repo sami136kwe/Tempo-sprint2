@@ -59,10 +59,10 @@ void run_show(void) {
 /**
  * Runs the 'interpolate' subcommand
  */
-void run_interpolate(void) {
+void run_interpolate(int step_seconds) {
     struct Timeseries timeseries;
     timeseries_initialize_from_stdin(&timeseries);
-    interpolate_subcommand(&timeseries);
+    interpolate_subcommand(&timeseries,step_seconds);
     timeseries_delete(&timeseries);
 }
 /**
@@ -73,6 +73,30 @@ void run_interpolate(void) {
 void report_unrecognized_subcommand(const char* subcommand) {
   fprintf(stderr, "error: unrecognized subcommand '%s'", subcommand);
   exit(1);
+}
+
+/**
+ * Parses the interpolate command arguments and returns the step in seconds
+ * 
+ * @param argc  The number of arguments
+ * @param argv  The arguments array
+ * @return      The step in seconds
+ */
+int parse_interpolate_args(int argc, char *argv[]) {
+    int step_seconds = 1;  
+    if (argc >= 3 && (strcmp(argv[2], "-s") == 0 || strcmp(argv[2], "--step") == 0)) {
+        if (argc >= 4) {
+            step_seconds = interpolate_step_option(argv[3]);
+            if (step_seconds < 0) {
+                fprintf(stderr, "error: invalid step format '%s' (expected: N[smh], e.g. 5s, 10m, 2h)\n", argv[3]);
+                exit(2);
+            }
+        }
+    } else if (argc >= 3) {
+        fprintf(stderr, "error: unrecognized option '%s'\n", argv[2]);
+        exit(1);
+    }
+    return step_seconds;
 }
 
 // Main
@@ -92,9 +116,11 @@ int main(int argc, char *argv[]) {
       run_describe();
     else if (strcmp(subcommand, "help") == 0)
       printf(HELP);
-    else if (strcmp(subcommand, "interpolate") == 0)
-      run_interpolate();
-    else if (strcmp(subcommand, "show") == 0)
+    else if (strcmp(subcommand, "interpolate") == 0){
+        int step_seconds = parse_interpolate_args(argc, argv);
+        run_interpolate(step_seconds);
+        return 0;
+    }else if (strcmp(subcommand, "show") == 0)
       run_show();
     else
       report_unrecognized_subcommand(subcommand);
