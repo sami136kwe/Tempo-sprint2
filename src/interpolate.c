@@ -3,7 +3,7 @@
 #include "timeseries.h"
 
 
-void initialize_function_interpolate( const struct Timeseries* t) {
+void interpolate_subcommand( const struct Timeseries* t) {
    
  
     /*

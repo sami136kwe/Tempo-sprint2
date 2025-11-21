@@ -101,7 +101,7 @@ void timeseries_print_observations(const struct Timeseries* timeseries);
  *
  * @param timeseries  The timeseries to interpolate
  */
-void initialize_function_interpolate(const struct Timeseries* timeseries);
+void interpolate_subcommand(const struct Timeseries* timeseries);
 #endif
 
 

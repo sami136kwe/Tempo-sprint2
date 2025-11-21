@@ -9,7 +9,7 @@ exec = tempo
 
 build: $(exec)
 
-$(exec): $(exec).o datetime.o timeseries.o utils.o
+$(exec): $(exec).o datetime.o timeseries.o utils.o interpolate.o
 	gcc $(cflags) -o $@ $^
 
 $(exec).o: $(exec).c
