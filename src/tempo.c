@@ -56,10 +56,13 @@ void run_show(void) {
   timeseries_delete(&timeseries);
 }
 
+/**
+ * Runs the 'interpolate' subcommand
+ */
 void run_interpolate(void) {
     struct Timeseries timeseries;
     timeseries_initialize_from_stdin(&timeseries);
-    initialize_function_interpolate(&timeseries);
+    interpolate_subcommand(&timeseries);
     timeseries_delete(&timeseries);
 }
 /**

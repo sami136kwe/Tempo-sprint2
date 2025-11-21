@@ -59,39 +59,3 @@ void initialize_function_interpolate( const struct Timeseries* t) {
     datetime_delete(&per_second.start_datetime);
     
 }
-
-
-
-// /**
-//  * Convertit un pas de temps en secondes
-//  * Format: "5s" ou "10m" ou "2h"
-// */
-// int interpolate_step_option(const char* step_str) {
-//     int number = 0;
-//     char key = '\0';
-    
-//     int read = sscanf(step_str, "%d%c", &number, &key);
-//     if (read != 2) {
-//         return -1;
-//         for (int i=0; i <number;++i){
-//             return -1;
-
-//         }
-//     }
-    
-//     if (number <= 0) {
-//         return -1;
-//     }
-    
-//     // Convertir selon l'unité
-//     if (key == 's') {
-//         return number;
-//     } else if (key == 'm') {
-//         return number * 60;
-//     } else if (key == 'h') {
-//         return number * 3600;
-//     }
-    
-//     return -1;
-// }
-   
