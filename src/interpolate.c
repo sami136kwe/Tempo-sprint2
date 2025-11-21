@@ -1,4 +1,3 @@
-// interpolate.c (remplace la fonction par cette version)
 #include <stdio.h>
 #include <math.h>
 #include "timeseries.h"
@@ -8,9 +7,9 @@ void interpolate_subcommand(const struct Timeseries* t) {
         return;
     }
 
-    struct Timeseries one;
-    one.start_datetime = datetime_copy(&t->start_datetime);
-    one.size = 1;
+    struct Timeseries per_seconde;
+    per_seconde.start_datetime = datetime_copy(&t->start_datetime);
+    per_seconde.size = 1;
 
     for (unsigned int i = 0; i + 1 < t->size; ++i) {
         const int x0 = t->offsets[i];
@@ -32,13 +31,13 @@ void interpolate_subcommand(const struct Timeseries* t) {
             const double y = num / (double)dx;
             const int value = (int)y; 
 
-            one.offsets[0] = current_seconds;
-            one.values[0]  = value;
-            timeseries_print_observations(&one);
+            per_seconde.offsets[0] = current_seconds;
+            per_seconde.values[0]  = value;
+            timeseries_print_observations(&per_seconde);
 
             ++current_seconds;
         }
     }
 
-    datetime_delete(&one.start_datetime);
+    datetime_delete(&per_seconde.start_datetime);
 }
