@@ -102,6 +102,7 @@ void timeseries_print_observations(const struct Timeseries* timeseries);
  * @param timeseries    The timeseries to interpolate
  * @param step_seconds  The step size in seconds
  */
+<<<<<<< HEAD
 void interpolate_subcommand(const struct Timeseries* timeseries, int step_seconds);
 
 /**
@@ -113,6 +114,9 @@ void interpolate_subcommand(const struct Timeseries* timeseries, int step_second
 int interpolate_step_option(const char* step_str);
 
 
+=======
+void interpolate_subcommand(const struct Timeseries* timeseries);
+>>>>>>> interpolate-subcommand
 #endif
 
 
