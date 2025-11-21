@@ -120,7 +120,6 @@ load "bats-assert/load"
     rm -f test.txt
 }
 
-
 @test "time serie test when timestamps in random order insertion with 10 observations" {
     echo "2025-01-01T00:00:00" > test.txt
     echo "50 100" >> test.txt
@@ -196,87 +195,86 @@ load "bats-assert/load"
     rm -f test.txt
 }
 
-
-@test "check no memory leaks  valgrind with 15 observations" {
-    echo "2024-01-01T00:00:00" > test_input.txt
-    echo "0 100" >> test_input.txt
-    echo "1 101" >> test_input.txt
-    echo "2 102" >> test_input.txt
-    echo "3 103" >> test_input.txt
-    echo "4 104" >> test_input.txt
-    echo "5 105" >> test_input.txt
-    echo "6 106" >> test_input.txt
-    echo "7 107" >> test_input.txt
-    echo "8 108" >> test_input.txt
-    echo "9 109" >> test_input.txt
-    echo "10 110" >> test_input.txt
-    echo "11 111" >> test_input.txt
-    echo "12 112" >> test_input.txt
-    echo "13 113" >> test_input.txt
-    echo "14 114" >> test_input.txt
+@test "check no memory leaks valgrind with 15 observations" {
+    echo "2024-01-01T00:00:00" > test.txt
+    echo "0 100" >> test.txt
+    echo "1 101" >> test.txt
+    echo "2 102" >> test.txt
+    echo "3 103" >> test.txt
+    echo "4 104" >> test.txt
+    echo "5 105" >> test.txt
+    echo "6 106" >> test.txt
+    echo "7 107" >> test.txt
+    echo "8 108" >> test.txt
+    echo "9 109" >> test.txt
+    echo "10 110" >> test.txt
+    echo "11 111" >> test.txt
+    echo "12 112" >> test.txt
+    echo "13 113" >> test.txt
+    echo "14 114" >> test.txt
 
     run valgrind --leak-check=yes ../bin/tempo describe < test.txt
 
     assert_success
     rm -f test.txt
 }
-
 
 @test "check no memory leaks valgrind with 50 observations" {
-    echo "2024-01-01T00:00:00" > test_input.txt
-    echo "0 100" >> test_input.txt
-    echo "1 101" >> test_input.txt
-    echo "2 102" >> test_input.txt
-    echo "3 103" >> test_input.txt
-    echo "4 104" >> test_input.txt
-    echo "5 105" >> test_input.txt
-    echo "6 106" >> test_input.txt
-    echo "7 107" >> test_input.txt
-    echo "8 108" >> test_input.txt
-    echo "9 109" >> test_input.txt
-    echo "10 110" >> test_input.txt
-    echo "11 111" >> test_input.txt
-    echo "12 112" >> test_input.txt
-    echo "13 113" >> test_input.txt
-    echo "14 114" >> test_input.txt
-    echo "15 115" >> test_input.txt
-    echo "16 116" >> test_input.txt
-    echo "17 117" >> test_input.txt
-    echo "18 118" >> test_input.txt
-    echo "19 119" >> test_input.txt
-    echo "20 120" >> test_input.txt
-    echo "21 121" >> test_input.txt
-    echo "22 122" >> test_input.txt
-    echo "23 123" >> test_input.txt
-    echo "24 124" >> test_input.txt
-    echo "25 125" >> test_input.txt
-    echo "26 126" >> test_input.txt
-    echo "27 127" >> test_input.txt
-    echo "28 128" >> test_input.txt
-    echo "29 129" >> test_input.txt
-    echo "30 130" >> test_input.txt
-    echo "31 131" >> test_input.txt
-    echo "32 132" >> test_input.txt
-    echo "33 133" >> test_input.txt
-    echo "34 134" >> test_input.txt
-    echo "35 135" >> test_input.txt
-    echo "36 136" >> test_input.txt
-    echo "37 137" >> test_input.txt
-    echo "38 138" >> test_input.txt
-    echo "39 139" >> test_input.txt
-    echo "40 140" >> test_input.txt
-    echo "41 141" >> test_input.txt
-    echo "42 142" >> test_input.txt
-    echo "43 143" >> test_input.txt
-    echo "44 144" >> test_input.txt
-    echo "45 145" >> test_input.txt
-    echo "46 146" >> test_input.txt
-    echo "47 147" >> test_input.txt
-    echo "48 148" >> test_input.txt
-    echo "49 149" >> test_input.txt
+    echo "2024-01-01T00:00:00" > test.txt
+    echo "0 100" >> test.txt
+    echo "1 101" >> test.txt
+    echo "2 102" >> test.txt
+    echo "3 103" >> test.txt
+    echo "4 104" >> test.txt
+    echo "5 105" >> test.txt
+    echo "6 106" >> test.txt
+    echo "7 107" >> test.txt
+    echo "8 108" >> test.txt
+    echo "9 109" >> test.txt
+    echo "10 110" >> test.txt
+    echo "11 111" >> test.txt
+    echo "12 112" >> test.txt
+    echo "13 113" >> test.txt
+    echo "14 114" >> test.txt
+    echo "15 115" >> test.txt
+    echo "16 116" >> test.txt
+    echo "17 117" >> test.txt
+    echo "18 118" >> test.txt
+    echo "19 119" >> test.txt
+    echo "20 120" >> test.txt
+    echo "21 121" >> test.txt
+    echo "22 122" >> test.txt
+    echo "23 123" >> test.txt
+    echo "24 124" >> test.txt
+    echo "25 125" >> test.txt
+    echo "26 126" >> test.txt
+    echo "27 127" >> test.txt
+    echo "28 128" >> test.txt
+    echo "29 129" >> test.txt
+    echo "30 130" >> test.txt
+    echo "31 131" >> test.txt
+    echo "32 132" >> test.txt
+    echo "33 133" >> test.txt
+    echo "34 134" >> test.txt
+    echo "35 135" >> test.txt
+    echo "36 136" >> test.txt
+    echo "37 137" >> test.txt
+    echo "38 138" >> test.txt
+    echo "39 139" >> test.txt
+    echo "40 140" >> test.txt
+    echo "41 141" >> test.txt
+    echo "42 142" >> test.txt
+    echo "43 143" >> test.txt
+    echo "44 144" >> test.txt
+    echo "45 145" >> test.txt
+    echo "46 146" >> test.txt
+    echo "47 147" >> test.txt
+    echo "48 148" >> test.txt
+    echo "49 149" >> test.txt
 
     run valgrind --leak-check=yes ../bin/tempo describe < test.txt
 
     assert_success
     rm -f test.txt
 }
+

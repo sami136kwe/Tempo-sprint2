@@ -13,7 +13,7 @@
 
 // The maximum length of a read line
 #define LINE_MAX_LENGTH 100
-const int INITIAL_CAPACITY = 10;
+const unsigned  int INITIAL_CAPACITY = 10;
 
 // Help functions
 // --------------
@@ -23,12 +23,13 @@ const int INITIAL_CAPACITY = 10;
 //je dois cree une fonction qui allour de la memoire dynmiquement pour les autre fonction avec une intilaization de la longueur dune valeur 
 void verify_timeseries_memory_structure_full ( struct Timeseries* timeseries){
 
-  if (timeseries ->size >= timeseries ->capacity){
+  if (timeseries->size >= timeseries->capacity) {
+    unsigned int new_capacity = timeseries->capacity * 2u;
 
-    int new_capacity = timeseries -> capacity * 2;
-    int* temp_offsets = realloc(timeseries->offsets, new_capacity * sizeof(int));
-    int* temp_values = realloc(timeseries->values, new_capacity * sizeof(int));
-
+    int* temp_offsets = realloc(timeseries->offsets,
+                                (size_t)new_capacity * sizeof(int));
+    int* temp_values = realloc(timeseries->values,
+                               (size_t)new_capacity * sizeof(int));
     
     // dans le cas d'un manque espace lorsquon fait realloc le poiteur orginal est mis a null so je verifie 
     //si le pointeur tmeporaire est different de null pour eviter de dereferencer un pointeur dans le tas
@@ -159,7 +160,7 @@ void timeseries_set_last_datetime(struct Timeseries* timeseries) {
 
 void timeseries_initialize_from_stdin(struct Timeseries* timeseries) {
   timeseries->size = 0;
-  timeseries->capacity = INITIAL_CAPACITY;
+  timeseries->capacity =(unsigned int) INITIAL_CAPACITY;
 
 //poser la question 
   timeseries->offsets = malloc(timeseries->capacity * sizeof(int));
