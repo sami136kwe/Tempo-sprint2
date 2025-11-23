@@ -67,7 +67,16 @@ void report_unrecognized_subcommand(const char* subcommand) {
 
 
 
-
+/**
+ * verify that no extra arguments are passed to the subcommands
+ * 'describe', 'help', or 'show'.
+ * If too many arguments are detected, an error message is written
+ * to stderr and the function returns false.
+ *
+ * @param argc        The number of arguments provided to the program
+ * @param subcommand  The subcommand provided by the user
+ * @return            true if the usage is valid, false otherwise
+ */
 bool validate_subcommands(int argc, const char* subcommand){
 
   if ( argc > 2){

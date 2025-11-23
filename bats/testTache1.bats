@@ -1,7 +1,7 @@
 load "bats-support/load"
 load "bats-assert/load"
 
-@test "subcommand describe with 1 valide argument (valide) " {
+@test "subcommand describe with 1 valide argument" {
  
   echo "2025-11-14T07:59:19" > test_input.txt
   echo "0 0" >> test_input.txt
@@ -10,7 +10,7 @@ load "bats-assert/load"
   rm -f test_input.txt
 }
 
-@test "subcommand describewith 2 arguments (invalide)" {
+@test "subcommand describe with 2 arguments (invalide)" {
   run ../bin/tempo describe extra
   assert_failure
   [ "$output" == "error: too many arguments to 'SUBCOMMAND' subcommand 'describe'" ]
@@ -24,7 +24,7 @@ load "bats-assert/load"
 
 }
 
-@test "subcommand help avec 1 argument (valide)" {
+@test "subcommand help with 1 argument (valide)" {
   run ../bin/tempo help
   assert_success
 }
@@ -43,7 +43,7 @@ load "bats-assert/load"
 
 
 
-@test "subcommand show avec 1 argument (valide)" {
+@test "subcommand show with 1 argument (valide)" {
   echo "2025-11-14T07:59:19" > test_input.txt
   echo "0 0" >> test_input.txt
   echo "60 200" >> test_input.txt
