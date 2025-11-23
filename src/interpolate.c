@@ -18,11 +18,11 @@ int interpolate_step_option(const char* step_str) {
         return -1; 
     }
     
-    if (unit == 's' && read_options == 2) {
+    if (unit == 's') {
         return number;
-    } else if (unit == 'm' && read_options == 2) {
+    } else if (unit == 'm') {
         return number * 60;
-    } else if (unit == 'h' && read_options == 2) {
+    } else if (unit == 'h') {
         return number * 3600;
     } else {
         return -1; 
