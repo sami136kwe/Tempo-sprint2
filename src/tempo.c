@@ -80,7 +80,7 @@ void report_unrecognized_subcommand(const char* subcommand) {
 bool validate_subcommands(int argc, const char* subcommand){
 
   if ( argc > 2){
-    fprintf( stderr, "error: too many arguments to 'SUBCOMMAND' subcommand '%s'", subcommand);
+    fprintf( stderr, "error: too many arguments to '%s' subcommand\n", subcommand);
     return false;
   }
 
