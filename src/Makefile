@@ -24,6 +24,9 @@ timeseries.o: timeseries.c timeseries.h
 utils.o: utils.c utils.h
 	gcc $(cflags) -c -o $@ $<
 
+interpolate.o: interpolate.c interpolate.h
+	gcc $(cflags) -c -o $@ $<
+
 clean:
 	rm -f $(exec)
 	rm -f *.o
