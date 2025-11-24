@@ -97,15 +97,28 @@ void timeseries_print_observations(const struct Timeseries* timeseries);
 
 
 /**
- * Interpolates and prints a timeseries with specified step intervals
+ * Interpolates and prints a timeseries with 1-second intervals
+ *The interpolation formula is:
+ *   y = (y0 * (x1 - x) + y1 * (x - x0)) / (x1 - x0)
+ * where:
+ *   - x0 and x1 are consecutive offsets
+ *   - y0 and y1 are their corresponding values
+ *   - x is each second between x0 and x1 (inclusive)
  *
- * @param timeseries    The timeseries to interpolate
+ * @param timeseries  The timeseries to interpolate
  * @param step_seconds  The step size in seconds
  */
 void interpolate_subcommand(const struct Timeseries* timeseries, int step_seconds);
 
 /**
  * Converts a time step string to seconds
+ * 
+ * The expected format is a positive integer followed by a single character unit:
+ *   - 's' for seconds ("30s")
+ *   - 'm' for minutes ("2m" = 120 seconds)
+ *   - 'h' for hours   ("1h" = 3600 seconds)
+ *
+ * If the format is invalid or the number is not positive, returns -1.
  *
  * @param step_str  The step string (format: "5s", "10m", "2h")
  * @return          The number of seconds, or -1 if invalid format
