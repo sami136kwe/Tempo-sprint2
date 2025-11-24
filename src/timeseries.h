@@ -98,6 +98,12 @@ void timeseries_print_observations(const struct Timeseries* timeseries);
 
 /**
  * Interpolates and prints a timeseries with 1-second intervals
+ *The interpolation formula is:
+ *   y = (y0 * (x1 - x) + y1 * (x - x0)) / (x1 - x0)
+ * where:
+ *   - x0 and x1 are consecutive offsets
+ *   - y0 and y1 are their corresponding values
+ *   - x is each second between x0 and x1 (inclusive)
  *
  * @param timeseries  The timeseries to interpolate
  */
