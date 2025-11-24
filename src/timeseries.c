@@ -14,31 +14,19 @@
 // The maximum length of a read line
 #define LINE_MAX_LENGTH 100
 // The initial capacity of a timeseries
-const int INITIAL_CAPACITY = 10;
-
 const unsigned  int INITIAL_CAPACITY = 10;
 
 // Help functions
 // --------------
 
 
-
 void verify_timeseries_memory_structure_full ( struct Timeseries* timeseries){
-  if (timeseries ->size >= timeseries ->capacity){
-    int new_capacity = timeseries -> capacity * 2;
-    int* temp_offsets = realloc(timeseries->offsets, new_capacity * sizeof(int));
-    int* temp_values = realloc(timeseries->values, new_capacity * sizeof(int));
-
   if (timeseries->size >= timeseries->capacity) {
     unsigned int new_capacity = timeseries->capacity * 2u;
-
     int* temp_offsets = realloc(timeseries->offsets,
                                 (size_t)new_capacity * sizeof(int));
     int* temp_values = realloc(timeseries->values,
                                (size_t)new_capacity * sizeof(int));
-    
-    // dans le cas d'un manque espace lorsquon fait realloc le poiteur orginal est mis a null so je verifie 
-    //si le pointeur tmeporaire est different de null pour eviter de dereferencer un pointeur dans le tas
     if ( temp_offsets == NULL || temp_values == NULL){
       free(temp_offsets);
       free(temp_values);        
@@ -48,6 +36,7 @@ void verify_timeseries_memory_structure_full ( struct Timeseries* timeseries){
     timeseries->capacity = new_capacity;
     timeseries ->offsets = temp_offsets;
     timeseries ->values = temp_values;
+  
   }
 }
 
@@ -165,7 +154,6 @@ void timeseries_set_last_datetime(struct Timeseries* timeseries) {
 
 void timeseries_initialize_from_stdin(struct Timeseries* timeseries) {
   timeseries->size = 0;
-  timeseries->capacity = INITIAL_CAPACITY;
   timeseries->capacity =(unsigned int) INITIAL_CAPACITY;
 
 //poser la question 
@@ -177,6 +165,7 @@ void timeseries_initialize_from_stdin(struct Timeseries* timeseries) {
     fprintf(stderr, " error: out of memory (timeseries)\n");
     exit(3);
   }
+
   timeseries_set_start_datetime_from_stdin(timeseries);
   timeseries_set_observations_from_stdin(timeseries);
   timeseries_set_last_datetime(timeseries);
@@ -185,6 +174,8 @@ void timeseries_initialize_from_stdin(struct Timeseries* timeseries) {
 void timeseries_delete(struct Timeseries* timeseries) {
   datetime_delete(&timeseries->start_datetime);
   datetime_delete(&timeseries->last_datetime);
+
+  //free
   free( timeseries->offsets);
   free(timeseries->values);
   timeseries ->offsets = timeseries->values = NULL;
