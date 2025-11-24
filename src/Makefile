@@ -26,7 +26,7 @@ utils.o: utils.c utils.h
 
 interpolate.o: interpolate.c
 	gcc $(cflags) -c -o $@ $<
-
+	
 clean:
 	rm -f $(exec)
 	rm -f *.o
