@@ -213,3 +213,72 @@ Size: 6
 Duration: 172800
 Amplitude: 40
 ```
+## La sous-commande `interpolate`
+
+La sous-commande `interpolate` permet d’afficher, sur la sortie standard, une
+version enrichie de la série temporelle en y ajoutant des *observations
+interpolées* à intervalles d’une seconde. Cette sous-commande ne modifie pas les
+observations originales : elle complète plutôt la série en calculant, entre
+chaque paire d’observations consécutives, les valeurs intermédiaires estimées
+par interpolation linéaire.
+
+Plus précisément, si une série temporelle contient deux observations
+consécutives
+$`(x_0, y_0)`$ et $`(x_1, y_1)`$, où $`x_0`$ et $`x_1`$ représentent des décalages
+(en secondes) par rapport à l’horodate de référence, alors la valeur interpolée
+à une seconde donnée $`x`$ (où $`x_0 \le x \le x_1`$) est calculée comme suit :
+
+[
+y = \frac{y_0 \cdot (x_1 - x) + y_1 \cdot (x - x_0)}{x_1 - x_0}
+]
+
+L’application effectue ce calcul en nombres flottants, puis tronque la valeur
+obtenue pour ne conserver que sa partie entière. Toutes les valeurs
+interpolées sont affichées dans l’ordre chronologique, en respectant le format
+déjà utilisé par la sous-commande `show`, soit :
+
+```
+YYYY-mm-DDTHH:MM:SS VALEUR
+```
+
+### Exemple d’utilisation
+
+Considérons le fichier [`examples/3_10.ts`](examples/3_10.ts), contenant trois
+observations séparées de cinq secondes :
+
+```
+2025-09-01T09:00:00
+0 10
+5 20
+10 15
+```
+
+En appliquant l’interpolation à un pas de 1 seconde, on obtient :
+
+```
+$ bin/tempo interpolate < examples/3_10.ts
+2025-09-01T09:00:00 10
+2025-09-01T09:00:01 12
+2025-09-01T09:00:02 14
+2025-09-01T09:00:03 16
+2025-09-01T09:00:04 18
+2025-09-01T09:00:05 20
+2025-09-01T09:00:06 19
+2025-09-01T09:00:07 18
+2025-09-01T09:00:08 17
+2025-09-01T09:00:09 16
+2025-09-01T09:00:10 15
+```
+
+On remarque que :
+
+* entre 0 et 5 secondes, la valeur croît linéairement de 10 à 20 ;
+* entre 5 et 10 secondes, elle décroît linéairement de 20 à 15 ;
+* toutes les valeurs affichées correspondent à la troncature de la valeur
+  interpolée (partie entière conservée) ;
+* aucune observation n’est dupliquée : les points déjà présents dans la série
+  temporelle originale apparaissent une seule fois dans la sortie.
+
+La sous-commande `interpolate` permet ainsi d’obtenir une représentation plus
+fine d’une série temporelle, en estimant les valeurs intermédiaires selon une
+méthode d’interpolation fréquente en analyse numérique.
