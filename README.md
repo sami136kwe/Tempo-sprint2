@@ -376,7 +376,4 @@ error: unrecognized option '-x'
   l’exécution est interrompue.
 * Ce comportement n’altère en rien les sous-commandes `describe` et `show`.
 
-Grâce à cette option, la sous-commande `interpolate` devient plus flexible et
-peut être utilisée pour analyser des séries temporelles à différents niveaux de
-granularité.
 
