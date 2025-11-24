@@ -229,7 +229,7 @@ $`(x_0, y_0)`$ et $`(x_1, y_1)`$, où $`x_0`$ et $`x_1`$ représentent des déca
 à une seconde donnée $`x`$ (où $`x_0 \le x \le x_1`$) est calculée comme suit :
 
 [
-y = \frac{y_0 \cdot (x_1 - x) + y_1 \cdot (x - x_0)}{x_1 - x_0}
+y = (y0 * (x1 - x) + y1 * (x - x0)) / (x1 - x0)
 ]
 
 L’application effectue ce calcul en nombres flottants, puis tronque la valeur
@@ -242,9 +242,6 @@ YYYY-mm-DDTHH:MM:SS VALEUR
 ```
 
 ### Exemple d’utilisation
-
-Considérons le fichier [`examples/3_10.ts`](examples/3_10.ts), contenant trois
-observations séparées de cinq secondes :
 
 ```
 2025-09-01T09:00:00
@@ -282,3 +279,104 @@ On remarque que :
 La sous-commande `interpolate` permet ainsi d’obtenir une représentation plus
 fine d’une série temporelle, en estimant les valeurs intermédiaires selon une
 méthode d’interpolation fréquente en analyse numérique.
+
+## La sous-commande `interpolate` avec l’option `-s | --step`
+
+La sous-commande `interpolate` peut être enrichie en précisant un *pas
+d’interpolation* à l’aide de l’option `-s` ou `--step`.
+Cette option permet de choisir un intervalle positive quelconque.
+
+### Format de l’option
+
+L’option doit être suivie d’une durée de se format :
+
+```
+N[smh]
+```
+
+où :
+
+* `N` est un entier strictement positif ;
+* l’unité est l’un des caractères suivants :
+
+  * `s` pour les secondes (ex. : `5s`) ;
+  * `m` pour les minutes (ex. : `10m`, soit 600 secondes) ;
+  * `h` pour les heures (ex. : `2h`, soit 7200 secondes).
+
+Le pas d’interpolation par défaut est de **1 seconde**, et ce comportement est
+équivalent à l’utilisation explicite de :
+
+```
+-s 1s
+```
+
+### Exemple d’utilisation
+
+```
+2025-09-01T09:00:00
+0 10
+5 20
+10 15
+```
+
+Alors, en utilisant un pas d’interpolation de deux secondes, on obtient :
+
+```
+$ bin/tempo interpolate -s 2s < examples/test.ts
+2025-09-01T09:00:00 10
+2025-09-01T09:00:02 14
+2025-09-01T09:00:04 18
+2025-09-01T09:00:06 19
+2025-09-01T09:00:08 17
+2025-09-01T09:00:10 15
+```
+
+L’option longue suivante produit exactement le même résultat :
+
+```
+$ bin/tempo interpolate --step 2s < examples/3_10.ts
+```
+
+### Cas d’erreur
+
+Si la valeur associée à l’option `-s` ou `--step` ne respecte pas le format
+attendu, l’application affiche un message d’erreur sur la sortie d’erreur et
+termine son exécution avec un code d’erreur non nul.
+
+Exemples de formats invalides :
+
+```
+-s 0s
+-s -5s
+-s abc
+-s 10x
+```
+
+Exemple de message retourné :
+
+```
+error: invalid step format 'abc' (expected: N[smh], e.g. 5s, 10m, 2h)
+```
+
+De plus, si une option inconnue est fournie à la sous-commande `interpolate`,
+l’application signale l’erreur et s’arrête :
+
+```
+$ bin/tempo interpolate -x 2s < file.ts
+error: unrecognized option '-x'
+```
+
+### Comportement général
+
+* Si l’option `-s` ou `--step` est absente, la sous-commande `interpolate`
+  utilise un pas d’une seconde.
+* Si l’option est présente avec un format valide, l’interpolation utilise le pas
+  spécifié.
+* Si le format est invalide, un message d’erreur explicite est affiché et
+  l’exécution est interrompue.
+* Ce comportement n’altère en rien les sous-commandes `describe` et `show`.
+
+Grâce à cette option, la sous-commande `interpolate` devient plus flexible et
+peut être utilisée pour analyser des séries temporelles à différents niveaux de
+granularité.
+
