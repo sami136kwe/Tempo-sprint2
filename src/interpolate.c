@@ -2,12 +2,6 @@
 #include <math.h>
 #include "timeseries.h"
 
-/**
- * Convertit un pas de temps en secondes
- * 
- * @param step_str  La chaîne représentant le pas (format: "5s", "10m", "2h")
- * @return          Le nombre de secondes, ou -1 si format invalide
- */
 
 int interpolate_step_option(const char* step_str) {
     int number;
@@ -17,7 +11,6 @@ int interpolate_step_option(const char* step_str) {
     if (read_options != 2 || number <= 0 ) {
         return -1; 
     }
-    
     if (unit == 's') {
         return number;
     } else if (unit == 'm') {
@@ -29,38 +22,43 @@ int interpolate_step_option(const char* step_str) {
     }
 }
 
-void interpolate_subcommand(const struct Timeseries* t, int step_seconds){
-   if (t->size == 0) {
+void interpolate_subcommand(const struct Timeseries* t, int step_seconds) {
+    if (t->size <= 1) {
         return;
     }
     struct Timeseries per_second;
     per_second.start_datetime = datetime_copy(&t->start_datetime);
     per_second.size = 1;
+    int next_output_time = t->offsets[0];
+    int final_offset = t->offsets[t->size - 1];
     for (unsigned int i = 0; i + 1 < t->size; ++i) {
         int x0 = t->offsets[i];
         int x1 = t->offsets[i + 1];
         int y0 = t->values[i];
         int y1 = t->values[i + 1];
         const int dx = x1 - x0;
+
         if (dx == 0) {
             continue; // division by zero safeguard
         }
-        int current_seconds = (i == 0) ? x0 : (x0 + step_seconds);
-        while (current_seconds <= x1) {
-            // y = (y0(x1 - x) + y1(x - x0)) / (x1 - x0)
-            double interpolated = (double)(y0 * (x1 - current_seconds) + 
-                                          y1 * (current_seconds - x0)) 
-                                 / (double)(x1 - x0);
-            int intermediate_value = (int)interpolated;  
+        while (next_output_time < x1) {
+            // y = y0 + (y1 - y0) * (x - x0) / (x1 - x0)
+            double interpolated = (double)(y0 * (x1 - next_output_time) + 
+                                          y1 * (next_output_time - x0)) 
+                                / (double)(dx);
             
-            per_second.offsets[0] = current_seconds;
+            int intermediate_value = (int)interpolated;
+            
+            per_second.offsets[0] = next_output_time;
             per_second.values[0] = intermediate_value;
             timeseries_print_observations(&per_second);
-            current_seconds += step_seconds; 
+            
+            next_output_time += step_seconds; 
         }
-        per_second.offsets[0] = x1;
-        per_second.values[0] = y1;
-        timeseries_print_observations(&per_second);
     }
+    per_second.offsets[0] = final_offset;
+    per_second.values[0] = t->values[t->size - 1];
+    timeseries_print_observations(&per_second);
     datetime_delete(&per_second.start_datetime);
 }
+

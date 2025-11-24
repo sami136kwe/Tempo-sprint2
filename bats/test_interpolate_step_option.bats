@@ -15,8 +15,9 @@ load "bats-assert/load"
     assert_line --index 0 "2025-09-01T09:00:00 10"
     assert_line --index 1 "2025-09-01T09:00:02 14"
     assert_line --index 2 "2025-09-01T09:00:04 18"
-    assert_line --index 3 "2025-09-01T09:00:07 18"
-    assert_line --index 4 "2025-09-01T09:00:09 16"
+    assert_line --index 3 "2025-09-01T09:00:06 19"
+    assert_line --index 4 "2025-09-01T09:00:08 17"
+    assert_line --index 5 "2025-09-01T09:00:10 15"
 
     rm -f test.txt
 }
@@ -33,8 +34,9 @@ load "bats-assert/load"
     assert_line --index 0 "2025-09-01T09:00:00 10"
     assert_line --index 1 "2025-09-01T09:00:02 14"
     assert_line --index 2 "2025-09-01T09:00:04 18"
-    assert_line --index 3 "2025-09-01T09:00:07 18"
-    assert_line --index 4 "2025-09-01T09:00:09 16"
+    assert_line --index 3 "2025-09-01T09:00:06 19"
+    assert_line --index 4 "2025-09-01T09:00:08 17"
+    assert_line --index 5 "2025-09-01T09:00:10 15"
 
     rm -f test.txt
 }
@@ -121,10 +123,12 @@ load "bats-assert/load"
     run ../bin/tempo interpolate -s 5s < test.txt
 
     assert_success
+    # Step pattern: 0, 5, 10, 15, 20
     assert_line --index 0 "2025-01-01T00:00:00 0"
     assert_line --index 1 "2025-01-01T00:00:05 50"
-    assert_line --index 2 "2025-01-01T00:00:12 120"
-    assert_line --index 3 "2025-01-01T00:00:17 170"
+    assert_line --index 2 "2025-01-01T00:00:10 100"
+    assert_line --index 3 "2025-01-01T00:00:15 150"
+    assert_line --index 4 "2025-01-01T00:00:20 200"
 
     rm -f test.txt
 }
@@ -137,6 +141,7 @@ load "bats-assert/load"
     run ../bin/tempo interpolate -s 5s < test.txt
 
     assert_success
+    # Step pattern starts at first observation: 10, 15, 20
     assert_line --index 0 "2025-01-01T00:00:10 100"
     assert_line --index 1 "2025-01-01T00:00:15 150"
     assert_line --index 2 "2025-01-01T00:00:20 200"
